@@ -1,0 +1,13 @@
+.app {
+  position: relative;
+  height: 100%;
+}
+
+.app__stage {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-screen);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: none; /* no rubber-band bounce on iPhone */
+}

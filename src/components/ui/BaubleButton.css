@@ -1,0 +1,113 @@
+.bauble {
+  --size: clamp(9rem, min(64vw, 36vh), 16.5rem);
+  position: relative;
+  flex: none;
+  width: var(--size);
+  aspect-ratio: 200 / 232;
+  padding: 0;
+  border: 0;
+  border-radius: 48%;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Soft glow behind the ornament that "breathes" to invite a press */
+.bauble::before {
+  content: '';
+  position: absolute;
+  inset: -12% -18% -16%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(244, 210, 135, 0.42), transparent);
+  pointer-events: none;
+  animation: bauble-glow 2.8s ease-in-out infinite;
+}
+
+/* Swings gently from its loop */
+.bauble__body {
+  position: relative;
+  display: block;
+  height: 100%;
+  transform-origin: 50% 6%;
+  animation: bauble-sway 4.4s ease-in-out infinite;
+  transition:
+    scale 140ms var(--ease-soft),
+    translate 140ms var(--ease-soft);
+}
+
+.bauble__art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 16px 18px rgba(3, 14, 10, 0.5));
+}
+
+@media (hover: hover) {
+  .bauble--idle:hover .bauble__body {
+    scale: 1.04;
+  }
+}
+
+/* While the finger is down it squashes like something soft */
+.bauble--idle:active .bauble__body {
+  scale: 1.07 0.91;
+  translate: 0 4%;
+}
+
+/* Pressed: wiggles and swells, as if about to pop */
+.bauble--charging .bauble__body {
+  animation: bauble-charge 460ms ease-in both;
+}
+
+.bauble--charging::before {
+  animation: bauble-flare 460ms ease-in both;
+}
+
+.bauble--popped {
+  animation: bauble-pop 220ms ease-out both;
+}
+
+.bauble--popped .bauble__body {
+  scale: 1.22;
+  animation: none;
+}
+
+@keyframes bauble-sway {
+  0%, 100% { rotate: -2.5deg; }
+  50% { rotate: 2.5deg; }
+}
+
+@keyframes bauble-glow {
+  0%, 100% { opacity: 0.55; scale: 0.94; }
+  50% { opacity: 1; scale: 1.05; }
+}
+
+@keyframes bauble-charge {
+  0% { scale: 1.07 0.91; rotate: 0deg; }
+  20% { scale: 0.94 1.08; rotate: -6deg; }
+  38% { scale: 1.08 0.97; rotate: 6deg; }
+  55% { scale: 1.02 1.07; rotate: -6deg; }
+  70% { scale: 1.11 1.04; rotate: 5deg; }
+  85% { scale: 1.1 1.14; rotate: -3deg; }
+  100% { scale: 1.2; rotate: 0deg; }
+}
+
+@keyframes bauble-flare {
+  to { opacity: 1; scale: 1.35; }
+}
+
+@keyframes bauble-pop {
+  to { opacity: 0; scale: 1.15; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bauble::before,
+  .bauble__body,
+  .bauble--popped {
+    animation: none;
+  }
+}

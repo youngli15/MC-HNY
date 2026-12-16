@@ -1,0 +1,108 @@
+.present__button {
+  --size: clamp(10rem, min(70vw, 36vh), 19rem);
+  position: relative;
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation; /* fast tapping must not zoom the page */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Warm glow that grows with every tap */
+.present__button::before {
+  content: '';
+  position: absolute;
+  inset: -22%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 220, 130, 0.55), transparent);
+  opacity: calc(0.3 + var(--progress) * 0.7);
+  scale: calc(0.85 + var(--progress) * 0.25);
+  pointer-events: none;
+}
+
+/* Two layers: the outer one plays moods, the inner one bounces on each tap. */
+.present__mood,
+.present__box {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 92%;
+}
+
+/* Before the first tap it hops now and then to invite a touch */
+.present__button--waiting .present__mood {
+  animation: present-invite 2.6s ease-in-out infinite;
+}
+
+.present__button--opening .present__mood {
+  animation: present-open 900ms ease-in both;
+}
+
+/* Lifts the ribbon a little off the bottom edge */
+.present .screen__bottom {
+  padding-bottom: calc(var(--safe-bottom) + var(--space-3));
+}
+
+.present__crumbs {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@keyframes present-invite {
+  0%, 60%, 100% { transform: none; }
+  68% { transform: scale(1.04, 0.95); }
+  76% { transform: translateY(-5%) rotate(-3deg); }
+  84% { transform: translateY(0) rotate(3deg); }
+  92% { transform: scale(1.02, 0.98); }
+}
+
+@keyframes present-open {
+  0% { transform: none; }
+  15% { transform: rotate(-4deg) scale(1.02); }
+  28% { transform: rotate(4deg) scale(1.04); }
+  41% { transform: rotate(-5deg) scale(1.06); }
+  54% { transform: rotate(5deg) scale(1.08); }
+  66% { transform: rotate(-6deg) scale(1.1); }
+  78% { transform: rotate(5deg) scale(1.1, 1.06); }
+  90% { transform: scale(0.94, 0.9); }
+  100% { transform: scale(1.2); }
+}
+
+/* Sideways phones: words on the left, present on the right */
+@media (orientation: landscape) and (max-height: 500px) {
+  .present .screen__top {
+    min-height: 0;
+  }
+
+  .present .screen__main {
+    flex-direction: row;
+    width: min(100%, 40rem);
+    gap: var(--space-6);
+    padding-block: 0;
+  }
+
+  .present .screen__bottom {
+    min-height: 0;
+  }
+
+  .present__button {
+    --size: min(46vh, 12rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .present__button .present__mood {
+    animation: none;
+  }
+}

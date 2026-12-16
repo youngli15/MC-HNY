@@ -1,0 +1,108 @@
+/* The music page has its own mood: a plum evening lit by fairy lights */
+.music::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(80% 45% at 50% 30%, rgba(255, 190, 110, 0.16), transparent 70%),
+    linear-gradient(rgba(70, 20, 52, 0.62), rgba(70, 20, 52, 0.28) 60%, transparent 85%);
+  pointer-events: none;
+}
+
+.music .screen__top {
+  min-height: 2.75rem;
+}
+
+.music .screen__main {
+  justify-content: flex-start;
+  width: min(100%, 60rem);
+  padding-block: 0 var(--space-3);
+}
+
+/* One column on phones: note, disc, controls, playlist */
+.music__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'note' 'disc' 'player' 'list';
+  justify-items: center;
+  gap: var(--space-1);
+  width: min(100%, 24rem);
+}
+
+.music__note {
+  grid-area: note;
+  display: grid;
+  width: 100%;
+}
+
+.music__note p {
+  max-width: 28ch;
+  margin-inline: auto;
+  font-family: var(--font-note);
+  font-size: var(--text-lg);
+  line-height: 1.3;
+  text-shadow: 0 1px 10px rgba(4, 16, 12, 0.8);
+}
+
+.music__disc {
+  grid-area: disc;
+  padding-block: 0.25rem;
+}
+
+.music__player {
+  grid-area: player;
+  width: 100%;
+}
+
+.music__list {
+  grid-area: list;
+  width: 100%;
+  margin-top: var(--space-1);
+}
+
+.music__empty {
+  grid-area: disc;
+}
+
+/* Wide screens: the player on the left, the playlist on the right */
+@media (min-width: 52rem) and (min-height: 501px) {
+  .music .screen__main {
+    justify-content: center;
+  }
+
+  .music__stage {
+    grid-template-columns: repeat(2, minmax(0, 24rem));
+    grid-template-areas: 'note list' 'disc list' 'player list';
+    justify-content: center;
+    column-gap: var(--space-6);
+    width: 100%;
+  }
+
+  .music__list {
+    align-self: center;
+    margin-top: 0;
+  }
+}
+
+/* Sideways phones: disc on the left, everything else beside it */
+@media (orientation: landscape) and (max-height: 500px) {
+  .music__stage {
+    grid-template-columns: auto minmax(0, 22rem);
+    grid-template-areas: 'disc note' 'disc player' 'disc list';
+    justify-content: center;
+    column-gap: var(--space-5);
+    width: 100%;
+  }
+
+  .music__disc {
+    position: sticky; /* stays in view while the playlist scrolls */
+    top: var(--space-3);
+    align-self: start;
+  }
+
+  .music__note p {
+    max-width: none;
+    font-size: var(--text-md);
+  }
+}

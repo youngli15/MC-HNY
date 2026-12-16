@@ -1,0 +1,51 @@
+.field {
+  display: grid;
+  gap: var(--space-1);
+  width: 100%;
+  text-align: left;
+}
+
+.field__label {
+  font-family: var(--font-input);
+  font-weight: 650;
+}
+
+.field__control {
+  position: relative;
+}
+
+.field__control--trailing .field__input {
+  padding-right: 3.5rem;
+}
+
+.field__trailing {
+  position: absolute;
+  top: 50%;
+  right: 0.25rem;
+  translate: 0 -50%;
+}
+
+.field__input {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.7rem 1rem;
+  border: 2px solid var(--color-gold);
+  border-radius: var(--radius-sm);
+  background: var(--color-snow);
+  color: var(--color-ink);
+}
+
+.field__input:focus-visible {
+  outline-color: var(--color-pine);
+  outline-offset: 2px;
+}
+
+.field__input[aria-invalid='true'] {
+  border-color: var(--color-red);
+}
+
+.field__error {
+  color: var(--color-red);
+  font-size: var(--text-sm);
+  font-weight: 650;
+}

@@ -1,0 +1,439 @@
+/*
+ * The book is one box that keeps a 3:4 shape. Everything inside is sized in "cqw"
+ * (a share of the book's width), so it looks the same on every screen.
+ * --turn is how long a page takes to turn (the code reads it from here).
+ */
+
+.reader {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 0;
+  width: 100%;
+}
+
+.reader__empty {
+  margin: auto;
+}
+
+/* The space the book may use; the book is the largest 3:4 box that fits */
+.reader__stage {
+  display: grid;
+  flex: 1 1 0;
+  place-items: center;
+  min-height: 0;
+  width: 100%;
+  container-type: size;
+}
+
+.book {
+  --turn: 900ms;
+  --ink: #3b2a1e;
+  --paper-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .3 0 0 0 0 .16 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  position: relative;
+  isolation: isolate;
+  width: min(100cqw, 75cqh, 32rem);
+  aspect-ratio: 3 / 4;
+  container-type: inline-size;
+  perspective: 2400px;
+  perspective-origin: 15% 50%;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* A soft shadow on the table */
+.book::before {
+  content: '';
+  position: absolute;
+  inset: auto 2% -1.5% 4%;
+  height: 6%;
+  border-radius: 50%;
+  background: rgba(8, 3, 2, 0.7);
+  filter: blur(12px);
+  z-index: -1;
+}
+
+/* The binding, seen beside the pages once the book is open */
+.book__spine {
+  position: absolute;
+  inset: 0.6% auto 0.6% 0;
+  width: 6%;
+  border-radius: 1.2cqw 0 0 1.2cqw;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 4px),
+    linear-gradient(90deg, #4a0e18, #7d1a28 45%, #5a1019);
+}
+
+/* The thickness of the pages, with their edges showing on the right and bottom */
+.book__block {
+  position: absolute;
+  inset: 1% 1.3% 1.1% 3.4%;
+  border-radius: 0.5cqw 1cqw 1cqw 0.5cqw;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 0.5cqw, rgba(120, 88, 48, 0.28) 0.5cqw 0.62cqw) right / 1.4% 100% no-repeat,
+    repeating-linear-gradient(180deg, transparent 0 0.5cqw, rgba(120, 88, 48, 0.28) 0.5cqw 0.62cqw) bottom / 100% 1.2% no-repeat,
+    #e6d6b5;
+  box-shadow: 0 0.4cqw 1cqw rgba(0, 0, 0, 0.35);
+}
+
+/* A red ribbon marker peeking out of the bottom */
+.book__ribbon {
+  position: absolute;
+  bottom: -2.4%;
+  left: 62%;
+  width: 3.4%;
+  height: 8%;
+  background: linear-gradient(90deg, #8f1f2c, #c4343f 50%, #8f1f2c);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  z-index: -1;
+}
+
+/* ---------- leaves: the cover and the pages ---------- */
+
+/* No overflow clipping and no scroll areas inside a turning leaf: some browsers
+   (Safari especially) draw their contents flat and leave the text behind. */
+.leaf {
+  position: absolute;
+  transform-origin: left center;
+  transform-style: flat;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform;
+  /* the page lifts at its free edge, swings up and away over the spine */
+  transition:
+    transform var(--turn) cubic-bezier(0.42, 0.02, 0.28, 1),
+    visibility 0s;
+}
+
+.leaf--cover {
+  inset: 0;
+  border-radius: 0.8cqw 2.2cqw 2.2cqw 0.8cqw;
+  cursor: pointer;
+}
+
+.leaf--page {
+  inset: 1.6% 2.8% 2.2% 3.6%;
+  border-radius: 0.4cqw 1.4cqw 1.4cqw 0.4cqw;
+}
+
+.leaf--turned {
+  transform: rotateY(-102deg);
+  visibility: hidden;
+  transition:
+    transform var(--turn) cubic-bezier(0.42, 0.02, 0.28, 1),
+    visibility 0s var(--turn);
+}
+
+.leaf--flat:not(.leaf--cover) {
+  cursor: default;
+}
+
+/* Shadow on a page as it turns away from the light */
+.leaf__shade,
+.leaf__cast {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.leaf__shade {
+  background: linear-gradient(90deg, rgba(40, 22, 8, 0.1), rgba(40, 22, 8, 0.6));
+  opacity: 0;
+  transition: opacity var(--turn) ease-in;
+}
+
+.leaf--turned .leaf__shade {
+  opacity: 1;
+}
+
+/* Shadow cast by the moving page onto the page below it */
+.leaf__cast {
+  background: linear-gradient(90deg, rgba(30, 15, 5, 0.1), rgba(30, 15, 5, 0.5));
+  opacity: 0;
+}
+
+.leaf--cast-out .leaf__cast {
+  animation: leaf-cast-out var(--turn) ease-out both;
+}
+
+.leaf--cast-in .leaf__cast {
+  animation: leaf-cast-in var(--turn) ease-in both;
+}
+
+@keyframes leaf-cast-out {
+  from { opacity: 0.85; }
+  to { opacity: 0; }
+}
+
+@keyframes leaf-cast-in {
+  from { opacity: 0; }
+  to { opacity: 0.85; }
+}
+
+/* ---------- a page of the letter ---------- */
+
+.page {
+  position: relative;
+  border-radius: inherit;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 7.5cqw 8cqw 0 9.5cqw;
+  background:
+    var(--paper-texture),
+    radial-gradient(110% 90% at 30% 15%, #fcf5e4, #f3e5c8);
+  color: var(--ink);
+  font-family: var(--font-letter);
+  font-size: var(--text-letter);
+  line-height: var(--leading-letter);
+  text-align: left;
+}
+
+/* The fold of the page next to the binding */
+.page::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 11%;
+  background: linear-gradient(90deg, rgba(90, 58, 24, 0.3), rgba(90, 58, 24, 0.08) 45%, transparent);
+  pointer-events: none;
+}
+
+.page__body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden; /* text that does not fit is cut, not scrolled: keep a page under about 70 words */
+  padding-bottom: 2cqw;
+}
+
+.page__body--center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.page__body p {
+  margin: 0 0 1em;
+  white-space: pre-line; /* keeps your line breaks */
+  text-wrap: auto;
+  orphans: 2;
+}
+
+.page__title {
+  margin: 0 0 0.7em;
+  font-family: var(--font-letter);
+  font-size: 1.35em;
+  line-height: 1.25;
+}
+
+.page__number {
+  flex: none;
+  padding-block: 2.6cqw 4.6cqw;
+  font-size: 0.8em;
+  line-height: 1;
+  text-align: center;
+  color: rgba(59, 42, 30, 0.65);
+}
+
+.page__warning {
+  position: absolute;
+  inset: auto 4cqw 12cqw;
+  padding: 1.6cqw 2.4cqw;
+  border-radius: 1.5cqw;
+  background: #c4343f;
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 3.4cqw;
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* ---------- cover ---------- */
+
+.cover {
+  position: relative;
+  border-radius: inherit;
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  justify-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 13cqw 10cqw 12cqw 14cqw;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.4) 0 2.5%, rgba(255, 255, 255, 0.16) 3.5% 4.5%, rgba(0, 0, 0, 0.28) 6.5%, transparent 14%),
+    repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.09) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 3px),
+    radial-gradient(120% 90% at 35% 25%, #a32636, #7a1826 55%, #561019);
+  color: #e8cf8e;
+  text-align: center;
+}
+
+/* Thin gold lines pressed into the cloth */
+.cover__frame {
+  position: absolute;
+  inset: 5.5cqw 5cqw 5.5cqw 9cqw;
+  border: 0.45cqw solid rgba(232, 207, 142, 0.85);
+  border-radius: 1.4cqw;
+  box-shadow:
+    inset 0 0 0 1.6cqw transparent,
+    inset 0 0 0 2cqw rgba(232, 207, 142, 0.35);
+  pointer-events: none;
+}
+
+.cover__wreath {
+  grid-row: 1;
+  align-self: end;
+  width: 62%;
+}
+
+/* Your own logo image: keeps its shape, never taller than the space */
+.cover__logo {
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* Gold lettering: plain colour with a shadow, which stays attached to the cover as it turns */
+.cover__title,
+.cover__subtitle {
+  font-family: var(--font-cover);
+  color: #ecd596;
+  text-shadow:
+    0 -0.15cqw 0 rgba(255, 244, 205, 0.55),
+    0 0.3cqw 0.4cqw rgba(0, 0, 0, 0.55);
+}
+
+.cover__title {
+  grid-row: 2;
+  margin-top: 2cqw;
+  font-size: 11cqw;
+  line-height: 1.15;
+  font-weight: 400;
+}
+
+.cover__subtitle {
+  grid-row: 3;
+  align-self: start;
+  max-width: 22ch;
+  margin-top: 2.5cqw;
+  font-size: 4.6cqw;
+  line-height: 1.4;
+}
+
+/* ---------- Previous / count / Next ---------- */
+
+.reader__nav {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-1);
+  width: min(100%, 32rem);
+  padding-bottom: 0.3rem; /* room for the raised button edge */
+}
+
+.reader__nav .button {
+  padding-inline: 1.1rem;
+}
+
+.reader__nav .button:disabled {
+  opacity: 0.4;
+  box-shadow: none;
+  cursor: default;
+}
+
+.reader__nav .button:disabled::after {
+  display: none;
+}
+
+.reader__count {
+  white-space: nowrap;
+  font-size: var(--text-sm);
+  color: var(--color-cream);
+  text-shadow: 0 1px 8px rgba(4, 16, 12, 0.85);
+}
+
+@media (max-width: 22rem) {
+  .reader__nav .button {
+    padding-inline: 0.8rem;
+  }
+}
+
+/* ---------- sideways phones: Previous and Next on either side of the book ---------- */
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .reader {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-items: stretch; /* lets the book area fill the height */
+    column-gap: var(--space-2);
+    row-gap: 0;
+  }
+
+  .reader__nav {
+    display: contents;
+  }
+
+  .reader__stage {
+    grid-area: 1 / 2;
+  }
+
+  .reader__prev {
+    grid-area: 1 / 1;
+    align-self: center;
+  }
+
+  .reader__next {
+    grid-area: 1 / 3;
+    align-self: center;
+  }
+
+  .reader__count {
+    grid-area: 2 / 2;
+    padding-top: 0.25rem;
+  }
+
+  .reader__nav .button {
+    min-width: 3rem;
+    padding-inline: 0.8rem;
+  }
+
+  .reader__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* ---------- gentle motion: pages fade instead of swinging ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .book {
+    --turn: 250ms;
+    perspective: none;
+  }
+
+  .leaf,
+  .leaf--turned {
+    transition:
+      opacity var(--turn) ease,
+      visibility 0s var(--turn);
+  }
+
+  .leaf--turned {
+    transform: none;
+    opacity: 0;
+  }
+
+  .leaf__shade,
+  .leaf__cast {
+    display: none;
+  }
+
+}

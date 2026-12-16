@@ -1,0 +1,52 @@
+.devnav {
+  position: fixed;
+  top: max(var(--space-2), var(--safe-top));
+  left: 50%;
+  translate: -50% 0;
+  z-index: var(--z-dev);
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+}
+
+.devnav button {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.9rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-cream);
+  cursor: pointer;
+}
+
+.devnav .devnav__toggle {
+  border: 1px dashed rgba(245, 233, 211, 0.55);
+  background: rgba(8, 26, 21, 0.85);
+}
+
+.devnav__list {
+  display: grid;
+  min-width: 11rem;
+  max-height: calc(100vh - 6rem - var(--safe-top));
+  overflow-y: auto;
+  padding: var(--space-1);
+  border-radius: var(--radius-sm);
+  background: #081a15;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+}
+
+.devnav__list button {
+  width: 100%;
+  text-align: left;
+}
+
+@media (hover: hover) {
+  .devnav__list button:hover {
+    background: rgba(245, 233, 211, 0.1);
+  }
+}
+
+.devnav__list button[aria-current='page'] {
+  background: var(--color-pine);
+}

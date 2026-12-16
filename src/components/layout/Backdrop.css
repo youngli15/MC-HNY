@@ -1,0 +1,57 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-backdrop);
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 70% at 50% 108%, rgba(201, 165, 96, 0.2), transparent 70%),
+    linear-gradient(180deg, #081a15 0%, var(--color-night) 35%, var(--color-forest) 100%);
+}
+
+.backdrop__ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: var(--ground-height);
+}
+
+.backdrop__ground--far {
+  fill: #6f918c;
+  opacity: 0.55;
+}
+
+.backdrop__ground--near {
+  height: calc(var(--ground-base) * 0.78 + var(--safe-bottom));
+  fill: var(--color-snow-shade);
+}
+
+.backdrop__tree {
+  position: absolute;
+  bottom: calc(var(--ground-height) * 0.28);
+  height: var(--tree-height);
+  aspect-ratio: 3 / 5;
+  translate: -50% 0;
+}
+
+.backdrop__tree--far {
+  fill: #1b4636;
+}
+
+.backdrop__tree--near {
+  bottom: calc(var(--ground-height) * 0.12);
+  fill: #07150f;
+}
+
+@media (max-width: 600px) {
+  .backdrop__tree {
+    height: calc(var(--tree-height) * 0.68);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .backdrop__tree {
+    height: calc(var(--tree-height) * 0.6);
+  }
+}

@@ -1,0 +1,112 @@
+.ribbon {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  width: min(100%, 26rem);
+}
+
+/* The counter, on a small paper tag */
+.ribbon__count {
+  min-width: 9rem;
+  padding: 0.15rem var(--space-3);
+  border: 1px dashed var(--color-gold);
+  border-radius: var(--radius-sm);
+  outline: 4px solid var(--color-cream);
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-counter);
+  font-size: var(--text-lg);
+  font-variant-numeric: tabular-nums;
+}
+
+.ribbon__value {
+  display: inline-block;
+  color: var(--color-red);
+}
+
+.ribbon__row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.ribbon__spool {
+  position: relative;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  rotate: var(--turn);
+  transition: rotate 150ms ease-out;
+}
+
+.ribbon__track {
+  position: relative;
+  flex: 1;
+  height: 1.5rem;
+  margin-inline: -4px;
+  border-block: 2px dashed var(--color-gold);
+  background: rgba(8, 26, 21, 0.82);
+}
+
+/* Striped satin, uncovered from left to right */
+.ribbon__fill {
+  position: absolute;
+  inset: -2px 0;
+  border-block: 3px solid var(--color-gold-light);
+  background: repeating-linear-gradient(
+    115deg,
+    var(--color-red) 0 12px,
+    var(--color-red-bright) 12px 20px
+  );
+  clip-path: inset(0 calc((1 - var(--progress)) * 100%) 0 0);
+  transition: clip-path 150ms ease-out;
+}
+
+/* The loose end of the ribbon */
+.ribbon__tip {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  left: calc(var(--progress) * 100%);
+  width: 0.8rem;
+  background: var(--color-red-bright);
+  clip-path: polygon(0 0, 100% 0, 45% 50%, 100% 100%, 0 100%);
+  transition: left 150ms ease-out;
+}
+
+.ribbon__bow {
+  position: relative;
+  flex: none;
+  width: 3rem;
+  height: 2.5rem;
+  fill: var(--color-forest);
+  stroke: var(--color-gold);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.ribbon--done .ribbon__bow {
+  fill: var(--color-red);
+  stroke: var(--color-gold-light);
+  animation: ribbon-bow 500ms var(--ease-soft);
+}
+
+.ribbon--done .ribbon__tip {
+  opacity: 0;
+}
+
+@keyframes ribbon-bow {
+  50% { scale: 1.45; rotate: -8deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ribbon__spool,
+  .ribbon__fill,
+  .ribbon__tip {
+    transition: none;
+  }
+
+  .ribbon--done .ribbon__bow {
+    animation: none;
+  }
+}

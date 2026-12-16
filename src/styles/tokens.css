@@ -1,0 +1,71 @@
+/*
+ * The visual identity: a snowy night outside, warm paper and ribbon inside.
+ * Change a value here and it changes across the whole website.
+ */
+:root {
+  /* Forest greens */
+  --color-night: #0c231c;
+  --color-forest: #153c2e;
+  --color-pine: #215440;
+
+  /* Christmas red */
+  --color-red: #a9222f;
+  --color-red-bright: #bd2f3b;
+  --color-red-deep: #6f1520;
+
+  /* Paper, gold and snow */
+  --color-cream: #f5e9d3;
+  --color-cream-shade: #e6d4b4;
+  --color-gold: #c9a560;
+  --color-gold-light: #e4c98c;
+  --color-snow: #fbfdff;
+  --color-snow-shade: #c5d6d6;
+
+  /* Text */
+  --color-ink: #2b1d17;
+  --color-ink-soft: #5f4a3d;
+
+  /* Spacing */
+  --space-1: 0.5rem;
+  --space-2: 0.75rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.25rem;
+  --space-6: 3.5rem;
+
+  /* Shape */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-pill: 999px;
+
+  /* Space taken by the iPhone notch and home bar (0 on other screens) */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  /* Height of the snowy ground at the bottom of the screen */
+  --ground-base: clamp(70px, 13vh, 130px);
+  --ground-height: calc(var(--ground-base) + var(--safe-bottom));
+
+  /* Layer order, back to front */
+  --z-backdrop: 0;
+  --z-snow-back: 1;
+  --z-screen: 2;
+  --z-mini: 10;
+  --z-transition: 20;
+  --z-snow-front: 30;
+  --z-dev: 40;
+
+  --ease-soft: cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+/* Phones held sideways: less height, so everything gets more compact */
+@media (orientation: landscape) and (max-height: 500px) {
+  :root {
+    --ground-base: 48px;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 2.5rem;
+  }
+}

@@ -1,0 +1,82 @@
+/*
+ * EVERY FONT ON THE WEBSITE IS CONTROLLED FROM THIS FILE.
+ *
+ * YOUR FONT FOR THE LETTER (the quick way):
+ *   1. Delete letter-font.woff2 in this folder (it is only a placeholder font).
+ *   2. Put your font file in this folder and name it letter-font.woff2.
+ *   Done. If your file is .ttf or .otf, name it letter-font.ttf or letter-font.otf instead,
+ *   then change the file name and format('woff2') in the "Letter Font" block below
+ *   (use format('truetype') for .ttf and format('opentype') for .otf).
+ *
+ * YOUR FONT FOR ANYTHING ELSE:
+ *   1. Put the font file in this folder.
+ *   2. Copy the example block below, uncomment it, and point it at your file.
+ *   3. Write its name in any line of part 2, for example:
+ *        --font-title: 'My Font', serif;
+ */
+
+/* ---------- 1. Font files ---------- */
+
+@font-face {
+  font-family: 'Young Serif';
+  src: url('./Matcha\ World.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Figtree';
+  src: url('./Chillax-Regular.otf') format('opentype');
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+/* The font of the letter. Replace letter-font.woff2 with your own file. */
+@font-face {
+  font-family: 'Letter Font';
+  src: url('./letter-font.woff2') format('woff2');
+  font-display: swap;
+}
+
+/* Example:
+@font-face {
+  font-family: 'My Font';
+  src: url('./my-font.ttf');
+  font-display: swap;
+}
+*/
+
+:root {
+  /* ---------- 2. Which font goes where ---------- */
+  --font-title: 'Young Serif', Georgia, serif; /*    page titles */
+  --font-body: 'Figtree', system-ui, sans-serif; /*  normal text */
+  --font-heading: var(--font-title); /*              heading on the password card */
+  --font-button: var(--font-body); /*                buttons */
+  --font-input: var(--font-body); /*                 password box, label and errors */
+  --font-greeting: var(--font-title); /*             "Merry Christmas" */
+  --font-counter: var(--font-title); /*              tap counter */
+  --font-tag: var(--font-title); /*                  gift name tags and gift shortcuts */
+  --font-note: var(--font-title); /*                 the sweet note on the music page */
+  --font-letter: 'Letter Font', Georgia, serif; /*   every word inside the letter pages */
+  --font-cover: var(--font-letter); /*               the title on the book cover */
+  --font-caption: var(--font-title); /*              the note under each photo */
+  --font-memory: var(--font-title); /*               the closing note about memories */
+
+  /* ---------- 3. Text sizes ---------- */
+  --text-sm: 0.875rem;
+  --text-md: 1.0625rem; /* keep 16px or more, or iPhones zoom into the password box */
+  --text-lg: 1.375rem;
+  --text-xl: clamp(2.1rem, 1.4rem + 3.2vw, 3.25rem); /* page titles */
+
+  /* Letter text. "cqw" means a share of the book's width, so the text always
+     fits the same on every screen. Bigger number = bigger text (fewer words per page). */
+  --text-letter: 5.3cqw;
+  --leading-letter: 1.65; /* space between lines */
+}
+
+/* Smaller text on phones held sideways */
+@media (orientation: landscape) and (max-height: 500px) {
+  :root {
+    --text-lg: 1.125rem;
+    --text-xl: 1.9rem;
+  }
+}

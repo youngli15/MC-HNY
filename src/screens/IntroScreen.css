@@ -1,0 +1,36 @@
+/* Small phones: tighten up so the ornament is fully visible */
+@media (orientation: portrait) and (max-height: 600px) {
+  .intro {
+    --text-xl: 1.75rem;
+  }
+
+  .intro .screen__top {
+    min-height: 2.5rem;
+  }
+
+  .intro .screen__main {
+    gap: var(--space-3);
+    padding-block: 0;
+  }
+
+  .intro .bauble {
+    --size: 9rem;
+  }
+}
+
+/* Sideways phones: words on the left, ornament on the right */
+@media (orientation: landscape) and (max-height: 500px) {
+  .intro .screen__top {
+    min-height: 0;
+  }
+
+  .intro .screen__main {
+    flex-direction: row;
+    width: min(100%, 44rem);
+    gap: var(--space-5);
+  }
+
+  .intro .bauble {
+    --size: min(42vh, 11rem);
+  }
+}

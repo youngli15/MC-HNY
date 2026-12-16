@@ -1,0 +1,37 @@
+.pics .screen__top { min-height: 3.3rem; }
+
+.pics .screen__main {
+  align-items: stretch;
+  justify-content: flex-start;
+  width: min(100%, 34rem);
+  padding-block: 0 var(--space-1);
+  gap: 0;
+}
+
+.pics__empty { margin: auto; text-align: center; }
+
+/* Previous and Next sit either side of the switch, which stays in the middle */
+.pics__bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding-top: 0.6rem;
+  padding-bottom: 0.3rem;
+}
+
+.pics__step {
+  width: 3rem;
+  min-width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.pics__step:first-child { justify-self: start; }
+.pics__step:last-child { justify-self: end; }
+
+.pics__step:disabled { opacity: 0.4; box-shadow: none; cursor: default; }
+.pics__step:disabled::after { display: none; }
+
+/* Keep the space of the hidden buttons so the switch never moves */
+.pics__step[hidden] { display: block; visibility: hidden; }

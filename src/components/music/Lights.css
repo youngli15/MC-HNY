@@ -1,0 +1,60 @@
+.lights {
+  --drop: 10px;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex: none;
+  width: 100%;
+  height: calc(var(--drop) + 18px);
+}
+
+/* the wire */
+.lights::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--drop) * -1) -2% auto;
+  height: calc(var(--drop) * 2);
+  border-bottom: 2px solid #5d7d6e;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+
+.lights__bulb {
+  --color: #ff6a6f;
+  position: relative;
+  width: 9px;
+  height: 14px;
+  margin-top: calc(var(--sag) * var(--drop) - 1px);
+  border-radius: 40% 40% 50% 50% / 30% 30% 70% 70%;
+  background: var(--color);
+  opacity: 0.4;
+  transition: opacity 400ms ease;
+}
+
+.lights__bulb:nth-child(3n + 2) { --color: #ffd36b; }
+.lights__bulb:nth-child(3n) { --color: #7fe0b0; }
+
+.lights--on .lights__bulb {
+  opacity: 1;
+  box-shadow: 0 2px 12px 2px var(--color);
+  animation: lights-twinkle 1.6s ease-in-out infinite alternate;
+}
+
+.lights--on .lights__bulb:nth-child(2n) { animation-delay: -800ms; }
+.lights--on .lights__bulb:nth-child(3n) { animation-delay: -400ms; }
+
+@keyframes lights-twinkle {
+  to { opacity: 0.45; }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .lights {
+    --drop: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lights--on .lights__bulb {
+    animation: none;
+  }
+}

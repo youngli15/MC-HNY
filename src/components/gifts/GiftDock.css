@@ -1,0 +1,61 @@
+.dock {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.dock__item {
+  display: grid;
+  justify-items: center;
+  gap: 0.125rem;
+  min-width: 5.25rem;
+  min-height: 3.5rem;
+  padding: 0.35rem 0.5rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  background: rgba(12, 35, 28, 0.9);
+  color: var(--color-cream);
+  font-family: var(--font-tag);
+  font-size: var(--text-sm);
+  line-height: 1.2;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* The page you are on */
+.dock__item[aria-current] {
+  border-color: var(--color-gold);
+  background: var(--color-cream);
+  color: var(--color-ink);
+  cursor: default;
+}
+
+.dock__icon {
+  width: 2rem;
+  height: 2rem;
+}
+
+@media (hover: hover) {
+  .dock__item:not([aria-current]):hover {
+    border-color: var(--color-gold);
+  }
+}
+
+.dock__item:not([aria-current]):active {
+  scale: 0.95;
+}
+
+/* Sideways phones: icon beside the name, to save height */
+@media (orientation: landscape) and (max-height: 500px) {
+  .dock__item {
+    grid-auto-flow: column;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: 2.75rem;
+    padding-inline: var(--space-2);
+  }
+
+  .dock__icon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
